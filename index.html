@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagination demo</title>
+</head>
+<body>
+    <ul id="list"></ul>
+
+    <button id="prev"></button>
+    <span id="page-info"></span>
+    <button id="next"></button>
+
+    <script>
+
+        const items = [];
+
+        for (let i = 1; i <= 93; i++) {
+            items.push(`item ${i}`);
+        }
+
+        const itemPerpage = 10;
+        let currentPage = 1;
+        let exactPages = items.length/itemPerpage;
+        const totalPages = Math.ceil(exactPages);
+
+        const listEl = document.getElementById("list");
+        const pageInfoEl = document.getElementById("page-info");
+
+        const prevBtn = document.getElementById("prev");
+        prevBtn.innerText="<";
+        
+        const nextBtn = document.getElementById("next");
+        nextBtn.innerText=">";
+
+        function renderPage(page){
+            currentPage = page;
+            const start = (page - 1) * itemPerpage;
+            const end = start + itemPerpage;
+            const pageItems = items.slice(start,end);
+
+            listEl.innerHTML = pageItems.map(item => `<li>${item}</li>`).join("");
+
+            // pageInfoEl.textContent=`page ${page} of ${totalPages}`;
+            prevBtn.disabled = page === 1;
+            nextBtn.disabled = page === totalPages;
+
+            pageNumbers();
+        }
+        function pageNumbers(){
+            pageInfoEl.innerHTML="";
+            let lastPage =0;
+            for(let i=1; i<= totalPages;i++){
+                if(i==1||i===currentPage||i===currentPage-1||i===currentPage+1){
+                    if(i-lastPage >1){
+                        const txt = document.createElement("span");
+                        txt.textContent="...";
+                        pageInfoEl.appendChild(txt);
+                    }
+                    const btn = document.createElement("button");
+                    btn.textContent = i;
+    
+                    if(i === currentPage){
+                        btn.disabled = true;
+                        btn.style.fontWeight = "bolt"
+                        btn.style.color = "red"
+                    }
+                    btn.addEventListener("click",()=> renderPage(i));
+                    pageInfoEl.appendChild(btn);
+                    lastPage=i;
+                }
+            }
+        }
+        prevBtn.addEventListener("click",()=>{
+            if(currentPage>1){
+                renderPage(currentPage-1);
+            }
+        });
+        nextBtn.addEventListener("click",()=>{
+            if(currentPage<totalPages){
+
+                renderPage(currentPage+1);
+            }
+        });
+
+        renderPage(1);
+    </script>
+</body>
+</html>
