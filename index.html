@@ -7,10 +7,13 @@
 </head>
 <body>
     <ul id="list"></ul>
-
     <button id="prev"></button>
     <span id="page-info"></span>
-    <button id="next"></button>
+    <button id="next"></button></br>
+    
+    <input id="search_data" type="text">
+    <button id="search">search</button><br>
+    <label id="show_data"></label>
 
     <script>
 
@@ -20,10 +23,23 @@
             items.push(`item ${i}`);
         }
 
-        const itemPerpage = 10;
+        const itemPerpage = 5;
         let currentPage = 1;
         let exactPages = items.length/itemPerpage;
         const totalPages = Math.ceil(exactPages);
+
+        let input = document.getElementById("search_data");
+        // console.log(input.value);
+        
+        const showData = document.getElementById("show_data");
+        // console.dir(showData);
+        
+        const searchBtn = document.getElementById("search");
+        searchBtn.addEventListener("click",()=>{
+            searchData(currentPage,getData(currentPage))
+        });
+
+
 
         const listEl = document.getElementById("list");
         const pageInfoEl = document.getElementById("page-info");
@@ -34,12 +50,34 @@
         const nextBtn = document.getElementById("next");
         nextBtn.innerText=">";
 
-        function renderPage(page){
+        // Function to search data on currentPage
+        function searchData(page,pageItems){
+            let inputData = input.value;
+            // console.log(inputData);
+            
+            let isDataFaound = pageItems.includes(inputData);
+
+            if (isDataFaound) {
+                showData.textContent = "data in this page ";
+                console.log("data in this page !!");
+            }else{
+                showData.textContent= "data not found!! ";
+                console.log("data is not in this page");
+            }
+        }
+
+
+        function getData(page){
             currentPage = page;
             const start = (page - 1) * itemPerpage;
             const end = start + itemPerpage;
             const pageItems = items.slice(start,end);
+            return pageItems;
+        }
 
+        function pageLode(page){
+
+            const pageItems = getData(page);
             listEl.innerHTML = pageItems.map(item => `<li>${item}</li>`).join("");
 
             // pageInfoEl.textContent=`page ${page} of ${totalPages}`;
@@ -52,12 +90,18 @@
             pageInfoEl.innerHTML="";
             let lastPage =0;
             for(let i=1; i<= totalPages;i++){
-                if(i==1||i===currentPage||i===currentPage-1||i===currentPage+1){
-                    if(i-lastPage >1){
+
+                if(i==1||i===currentPage
+                ||i===currentPage-1
+                ||i===currentPage+1
+                ||i===totalPages)
+                {
+                    if(i-lastPage >1||lastPage+1===totalPages){
                         const txt = document.createElement("span");
                         txt.textContent="...";
                         pageInfoEl.appendChild(txt);
                     }
+                    
                     const btn = document.createElement("button");
                     btn.textContent = i;
     
@@ -66,25 +110,27 @@
                         btn.style.fontWeight = "bolt"
                         btn.style.color = "red"
                     }
-                    btn.addEventListener("click",()=> renderPage(i));
+
+                    btn.addEventListener("click",()=> pageLode(i));
                     pageInfoEl.appendChild(btn);
                     lastPage=i;
                 }
+
             }
         }
         prevBtn.addEventListener("click",()=>{
             if(currentPage>1){
-                renderPage(currentPage-1);
+                pageLode(currentPage-1);
             }
         });
         nextBtn.addEventListener("click",()=>{
             if(currentPage<totalPages){
 
-                renderPage(currentPage+1);
+                pageLode(currentPage+1);
             }
         });
 
-        renderPage(1);
+        pageLode(1);
     </script>
 </body>
 </html>
