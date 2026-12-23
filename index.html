@@ -6,6 +6,15 @@
     <title>pagination demo</title>
 </head>
 <body>
+    <label>Select per page items</label>
+    <select id="page_item">
+        <option value="5" selected="true">5</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+    </select>
+
     <ul id="list"></ul>
     <button id="prev"></button>
     <span id="page-info"></span>
@@ -23,10 +32,10 @@
             items.push(`item ${i}`);
         }
 
-        const itemPerpage = 5;
+        let itemPerpage = 5;
         let currentPage = 1;
         let exactPages = items.length/itemPerpage;
-        const totalPages = Math.ceil(exactPages);
+        let totalPages = Math.ceil(exactPages);
 
         let input = document.getElementById("search_data");
         // console.log(input.value);
@@ -39,7 +48,9 @@
             searchData(currentPage,getData(currentPage))
         });
 
-
+        const dropDownPerPage = document.getElementById("page_item");
+        dropDownPerPage.addEventListener("change",changePerPageItems)
+        
 
         const listEl = document.getElementById("list");
         const pageInfoEl = document.getElementById("page-info");
@@ -49,6 +60,13 @@
         
         const nextBtn = document.getElementById("next");
         nextBtn.innerText=">";
+
+        function changePerPageItems(){
+            itemPerpage=Number(dropDownPerPage.value);
+            exactPages = items.length/itemPerpage;
+            totalPages = Math.ceil(exactPages);
+            pageLode(1)
+        }
 
         function searchData(){
             let inputData = input.value;
