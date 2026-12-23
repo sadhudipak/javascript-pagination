@@ -34,18 +34,35 @@
 
         let itemPerpage = 5;
         let currentPage = 1;
-        let exactPages = items.length/itemPerpage;
+        let filterItems = [...items]
+        let exactPages = filterItems.length/itemPerpage;
         let totalPages = Math.ceil(exactPages);
 
+        //input Box
         let input = document.getElementById("search_data");
+        input.addEventListener("input",()=>{
+            if(input.value !== ""){
+                searchData()
+            }else{
+                changePerPageItems();
+                pageLode(currentPage,getData(currentPage))
+            }
+        })
         // console.log(input.value);
         
+        // Lable for show data
         const showData = document.getElementById("show_data");
         // console.dir(showData);
         
         const searchBtn = document.getElementById("search");
         searchBtn.addEventListener("click",()=>{
-            searchData(currentPage,getData(currentPage))
+            if(input.value !== ""){
+                searchData()
+            }else{
+                changePerPageItems();
+                pageLode(currentPage,getData(currentPage))
+
+            }
         });
 
         const dropDownPerPage = document.getElementById("page_item");
@@ -60,39 +77,27 @@
         
         const nextBtn = document.getElementById("next");
         nextBtn.innerText=">";
-
+        
         function changePerPageItems(){
             itemPerpage=Number(dropDownPerPage.value);
             exactPages = items.length/itemPerpage;
             totalPages = Math.ceil(exactPages);
-            pageLode(1)
+            pageLode(1,getData(1))
         }
 
+        // for search Data 
         function searchData(){
             let inputData = input.value;
             // console.log(inputData);
-            
+            let data = getData(currentPage);
             showData.innerHTML="";
             // console.log(inputData);
-            
-            // let isDataFaound = pageItems.includes(inputData);
-
-            let result = items.filter(item => item.toLowerCase().includes(inputData.toLowerCase()))
-            // console.log(result);
-            
-            if (result.length !== 0 && inputData !== "") {
-                result.forEach((item)=>{
-                    showData.innerHTML+=`${item}<br>`;
-                })
-                // showData.textContent = "data in this page ";
-                // console.log("data in this page !!");
-            }else{
-                showData.textContent= "data not found!! ";
-                console.log("data is not in this page");
-            }
+            filterItems = data.filter(item => item.toLowerCase().includes(inputData.toLowerCase()))
+            totalPages = Math.ceil(filterItems.length/itemPerpage);
+            pageLode(1,filterItems);
         }
 
-
+        // data faching from array
         function getData(page){
             currentPage = page;
             const start = (page - 1) * itemPerpage;
@@ -101,16 +106,18 @@
             return pageItems;
         }
 
-        function pageLode(page){
+        //for page render
+        function pageLode(page,pageData){
 
-            const pageItems = getData(page);
-            listEl.innerHTML = pageItems.map(item => `<li>${item}</li>`).join("");
+            const pageItems = pageData;
+            listEl.innerHTML = pageData.map(item => `<li>${item}</li>`).join("");
 
             prevBtn.disabled = page === 1;
             nextBtn.disabled = page === totalPages;
 
             pageNumbers();
         }
+        //for page Number 
         function pageNumbers(){
             pageInfoEl.innerHTML="";
             let lastPage =0;
@@ -136,7 +143,7 @@
                         btn.style.color = "red"
                     }
 
-                    btn.addEventListener("click",()=> pageLode(i));
+                    btn.addEventListener("click",()=> pageLode(i,getData(i)));
                     pageInfoEl.appendChild(btn);
                     lastPage=i;
                 }
@@ -145,17 +152,17 @@
         }
         prevBtn.addEventListener("click",()=>{
             if(currentPage>1){
-                pageLode(currentPage-1);
+                pageLode(currentPage-1,getData(currentPage-1));
             }
         });
         nextBtn.addEventListener("click",()=>{
             if(currentPage<totalPages){
 
-                pageLode(currentPage+1);
+                pageLode(currentPage+1,getData(currentPage+1));
             }
         });
 
-        pageLode(1);
+        pageLode(1,getData(1));
     </script>
 </body>
 </html>
