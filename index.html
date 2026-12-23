@@ -50,16 +50,24 @@
         const nextBtn = document.getElementById("next");
         nextBtn.innerText=">";
 
-        // Function to search data on currentPage
-        function searchData(page,pageItems){
+        function searchData(){
             let inputData = input.value;
             // console.log(inputData);
             
-            let isDataFaound = pageItems.includes(inputData);
+            showData.innerHTML="";
+            // console.log(inputData);
+            
+            // let isDataFaound = pageItems.includes(inputData);
 
-            if (isDataFaound) {
-                showData.textContent = "data in this page ";
-                console.log("data in this page !!");
+            let result = items.filter(item => item.toLowerCase().includes(inputData.toLowerCase()))
+            // console.log(result);
+            
+            if (result.length !== 0 && inputData !== "") {
+                result.forEach((item)=>{
+                    showData.innerHTML+=`${item}<br>`;
+                })
+                // showData.textContent = "data in this page ";
+                // console.log("data in this page !!");
             }else{
                 showData.textContent= "data not found!! ";
                 console.log("data is not in this page");
@@ -80,7 +88,6 @@
             const pageItems = getData(page);
             listEl.innerHTML = pageItems.map(item => `<li>${item}</li>`).join("");
 
-            // pageInfoEl.textContent=`page ${page} of ${totalPages}`;
             prevBtn.disabled = page === 1;
             nextBtn.disabled = page === totalPages;
 
@@ -96,7 +103,7 @@
                 ||i===currentPage+1
                 ||i===totalPages)
                 {
-                    if(i-lastPage >1||lastPage+1===totalPages){
+                    if(i-lastPage >1||(lastPage+1===totalPages && lastPage!==totalPages-1)){
                         const txt = document.createElement("span");
                         txt.textContent="...";
                         pageInfoEl.appendChild(txt);
