@@ -4,25 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>pagination demo</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <label>Select per page items</label>
-    <select id="page_item">
-        <option value="5" selected="true">5</option>
-        <option value="15">15</option>
-        <option value="20">20</option>
-        <option value="25">25</option>
-        <option value="50">50</option>
-    </select>
-
+    <div class="drop-down">
+        <label>Select per page items</label>
+        <select id="page_item">
+            <option value="5" selected="true">5</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+        </select>
+        
+    </div>
+    <div class="searchBox">
+        <input id="search_data" placeholder="Search Item" type="text">
+    </div>
     <ul id="list"></ul>
-    <button id="prev"></button>
-    <span id="page-info"></span>
-    <button id="next"></button></br>
+    <div class="pageBtn">
+        
+        <button id="prev"></button>
+        <span id="page-info"></span>
+        <button id="next"></button></br>
+
+    </div>
     
-    Search Data :<input id="search_data" type="text">
     <!-- <button id="search">search</button><br> -->
-    <label id="show_data"></label>
 
     <script>
 
