@@ -20,8 +20,8 @@
     <span id="page-info"></span>
     <button id="next"></button></br>
     
-    <input id="search_data" type="text">
-    <button id="search">search</button><br>
+    Search Data :<input id="search_data" type="text">
+    <!-- <button id="search">search</button><br> -->
     <label id="show_data"></label>
 
     <script>
@@ -44,6 +44,7 @@
             if(input.value !== ""){
                 searchData()
             }else{
+                filterItems=items;
                 changePerPageItems();
                 pageLode(currentPage,getData(currentPage))
             }
@@ -54,16 +55,16 @@
         const showData = document.getElementById("show_data");
         // console.dir(showData);
         
-        const searchBtn = document.getElementById("search");
-        searchBtn.addEventListener("click",()=>{
-            if(input.value !== ""){
-                searchData()
-            }else{
-                changePerPageItems();
-                pageLode(currentPage,getData(currentPage))
+        // const searchBtn = document.getElementById("search");
+        // searchBtn.addEventListener("click",()=>{
+        //     if(input.value !== ""){
+        //         searchData()
+        //     }else{
+        //         changePerPageItems();
+        //         pageLode(currentPage,getData(currentPage))
 
-            }
-        });
+        //     }
+        // });
 
         const dropDownPerPage = document.getElementById("page_item");
         dropDownPerPage.addEventListener("change",changePerPageItems)
@@ -77,10 +78,10 @@
         
         const nextBtn = document.getElementById("next");
         nextBtn.innerText=">";
-        
+
         function changePerPageItems(){
             itemPerpage=Number(dropDownPerPage.value);
-            exactPages = items.length/itemPerpage;
+            exactPages = filterItems.length/itemPerpage;
             totalPages = Math.ceil(exactPages);
             pageLode(1,getData(1))
         }
@@ -90,11 +91,11 @@
             let inputData = input.value;
             // console.log(inputData);
             let data = getData(currentPage);
-            showData.innerHTML="";
+            // showData.innerHTML="";
             // console.log(inputData);
-            filterItems = data.filter(item => item.toLowerCase().includes(inputData.toLowerCase()))
+            filterItems = items.filter(item => item.toLowerCase().includes(inputData.toLowerCase()))
             totalPages = Math.ceil(filterItems.length/itemPerpage);
-            pageLode(1,filterItems);
+            pageLode(1,getData(1));
         }
 
         // data faching from array
@@ -102,14 +103,14 @@
             currentPage = page;
             const start = (page - 1) * itemPerpage;
             const end = start + itemPerpage;
-            const pageItems = items.slice(start,end);
+            const pageItems = filterItems.slice(start,end);
             return pageItems;
         }
 
         //for page render
         function pageLode(page,pageData){
 
-            const pageItems = pageData;
+            // const pageItems = pageData;
             listEl.innerHTML = pageData.map(item => `<li>${item}</li>`).join("");
 
             prevBtn.disabled = page === 1;
